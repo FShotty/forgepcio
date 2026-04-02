@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Forge identity: unique @handle + email login (JWT sessions via Auth.js).
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  /// Public display name
+  name          String?
+  /// Unique handle, lowercase [a-z0-9_], shown as @tag on threads & profile
+  forgeTag      String    @unique
+  password      String
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  savedBuilds       SavedBuild[]
+  resellerProjects  ResellerProject[]
+  communityPosts    CommunityPost[]
+}
+
+model Part {
+  id        String   @id
+  type      String
+  name      String
+  brand     String
+  price     Int
+  specsJson String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SavedBuild {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  budget     Int
+  usage      String
+  wantsWifi  Boolean
+  totalPrice Int
+  buildJson  String
+  notesJson  String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model PriceSnapshot {
+  id        String   @id @default(cuid())
+  partId    String
+  store     String
+  url       String
+  price     Float
+  currency  String   @default("USD")
+  fetchedAt DateTime @default(now())
+
+  @@unique([partId, store])
+}
+
+model CommunityPost {
+  id           String          @id @default(cuid())
+  userId       String?
+  user         User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  parentId     String?
+  parent       CommunityPost?  @relation("ThreadReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies      CommunityPost[] @relation("ThreadReplies")
+  threadRootId String
+  title        String?
+  body         String
+  /// Legacy / guest label; signed-in posts use @forgeTag from user
+  authorName   String          @default("Anonymous")
+  buildJson    String?
+  imagesJson   String?
+  createdAt    DateTime        @default(now())
+  votes        ThreadVote[]
+
+  @@index([threadRootId])
+  @@index([parentId])
+  @@index([userId])
+}
+
+model ThreadVote {
+  id       String        @id @default(cuid())
+  postId   String
+  post     CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  value    Int
+  /// "u:{userId}" for signed-in, "i:{ip}" for guests
+  voterKey String
+  @@unique([postId, voterKey])
+  @@index([postId])
+}
+
+model CompletedBuild {
+  id          String         @id @default(cuid())
+  title       String
+  description String
+  authorName  String         @default("Anonymous")
+  buildJson   String?
+  imagesJson  String
+  createdAt   DateTime       @default(now())
+  ratings     BuildRating[]
+}
+
+model BuildRating {
+  id        String         @id @default(cuid())
+  buildId   String
+  build     CompletedBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  score     Int
+  voterIp   String
+  createdAt DateTime       @default(now())
+
+  @@unique([buildId, voterIp])
+  @@index([buildId])
+}
+
+model ResellerProject {
+  id                String    @id @default(cuid())
+  userId            String?
+  user              User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name              String
+  buildJson         String
+  customCostsJson   String    @default("{}")
+  extraExpensesJson String    @default("[]")
+  imagesJson        String    @default("[]")
+  salePrice         Int?
+  soldAt            DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([soldAt])
+  @@index([createdAt])
+}

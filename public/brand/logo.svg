@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" fill="none" aria-hidden="true">
+  <defs>
+    <!-- Top blue bar gradients (3 bands) -->
+    <linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ab5c8"/>
+      <stop offset="100%" stop-color="#3cb0e8"/>
+    </linearGradient>
+    <linearGradient id="blue-mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30a2d0"/>
+      <stop offset="100%" stop-color="#48a8f0"/>
+    </linearGradient>
+    <linearGradient id="blue-bot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3898d8"/>
+      <stop offset="100%" stop-color="#5098f0"/>
+    </linearGradient>
+    <!-- Middle coral bar gradients (3 bands) -->
+    <linearGradient id="coral-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f47c58"/>
+      <stop offset="100%" stop-color="#f08068"/>
+    </linearGradient>
+    <linearGradient id="coral-mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f07868"/>
+      <stop offset="100%" stop-color="#ee8880"/>
+    </linearGradient>
+    <linearGradient id="coral-bot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ec7878"/>
+      <stop offset="100%" stop-color="#ea9090"/>
+    </linearGradient>
+    <!-- Purple leaf gradient -->
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c850e0"/>
+      <stop offset="100%" stop-color="#a840d0"/>
+    </linearGradient>
+    <!-- Clip paths for banded bars -->
+    <clipPath id="clip-top-bar">
+      <rect x="35" y="15" width="240" height="85" rx="42"/>
+    </clipPath>
+    <clipPath id="clip-mid-bar">
+      <rect x="35" y="125" width="195" height="75" rx="37"/>
+    </clipPath>
+  </defs>
+
+  <!-- TOP BLUE BAR (3 horizontal bands inside capsule) -->
+  <g clip-path="url(#clip-top-bar)">
+    <rect x="35" y="15"  width="240" height="29" fill="url(#blue-top)"/>
+    <rect x="35" y="44"  width="240" height="28" fill="url(#blue-mid)"/>
+    <rect x="35" y="72"  width="240" height="28" fill="url(#blue-bot)"/>
+  </g>
+
+  <!-- MIDDLE CORAL BAR (3 horizontal bands inside capsule) -->
+  <g clip-path="url(#clip-mid-bar)">
+    <rect x="35" y="125" width="195" height="26" fill="url(#coral-top)"/>
+    <rect x="35" y="151" width="195" height="25" fill="url(#coral-mid)"/>
+    <rect x="35" y="176" width="195" height="24" fill="url(#coral-bot)"/>
+  </g>
+
+  <!-- BOTTOM PURPLE LEAF -->
+  <ellipse cx="95" cy="268" rx="52" ry="32" transform="rotate(-40 95 268)" fill="url(#purple)"/>
+</svg>
